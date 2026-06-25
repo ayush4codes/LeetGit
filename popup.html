@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LeetGit Sync Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <div class="logo-text">
+          <h1>LeetGit</h1>
+          <p>LeetCode to GitHub Sync</p>
+        </div>
+      </div>
+      <div id="connection-indicator" class="badge disconnected">Disconnected</div>
+    </header>
+
+    <!-- Content Sections -->
+    <main class="app-content">
+      <!-- 1. Connection Status Card -->
+      <section id="status-card" class="glass-card status-card hidden">
+        <div class="user-profile">
+          <img id="user-avatar" src="" alt="Avatar" class="avatar">
+          <div class="user-details">
+            <h3 id="user-name">GitHub User</h3>
+            <p id="linked-repo">repo/name</p>
+          </div>
+        </div>
+        <button id="btn-disconnect" class="btn btn-danger">Disconnect</button>
+      </section>
+
+      <!-- 2. Configuration Settings Form -->
+      <section id="config-card" class="glass-card form-card">
+        <h2>Connection Configuration</h2>
+        <div class="form-group">
+          <label for="pat-input">GitHub Personal Access Token (PAT)</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="pat-input" placeholder="ghp_xxxxxxxxxxxx">
+            <button type="button" id="toggle-pat" class="btn-icon">👁️</button>
+          </div>
+          <p class="help-text">Requires a PAT (Classic or Fine-Grained) with <strong>repo</strong> access.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="repo-input">GitHub Repository</label>
+          <input type="text" id="repo-input" placeholder="username/repository">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half-width">
+            <label for="branch-input">Branch</label>
+            <input type="text" id="branch-input" placeholder="main">
+          </div>
+          <div class="form-group half-width">
+            <label for="prefix-input">Folder Prefix</label>
+            <input type="text" id="prefix-input" placeholder="LeetCode">
+          </div>
+        </div>
+
+        <button id="btn-connect" class="btn btn-primary">
+          <span class="btn-text">Connect Repository</span>
+          <span class="spinner hidden"></span>
+        </button>
+        <div id="config-error" class="error-text hidden"></div>
+      </section>
+
+      <!-- 3. Manual Sync Utilities (Only shown if connected) -->
+      <section id="manual-sync-card" class="glass-card manual-sync-card hidden">
+        <h2>Manual Problem Sync</h2>
+        <div class="manual-sync-row">
+          <input type="text" id="manual-slug" placeholder="e.g. two-sum">
+          <button id="btn-manual-sync" class="btn btn-secondary">Sync Now</button>
+        </div>
+        <div id="manual-sync-status" class="status-msg hidden"></div>
+      </section>
+
+      <!-- 4. Sync logs / History -->
+      <section id="logs-card" class="glass-card logs-card">
+        <div class="logs-header">
+          <h2>Recent Sync History</h2>
+          <button id="btn-clear-logs" class="btn-link">Clear Logs</button>
+        </div>
+        <div id="logs-container" class="logs-container">
+          <div class="empty-state">No submissions synced yet. Try solving a problem on LeetCode!</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>LeetGit v1.0.0 | Personal Solution Tracker</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
